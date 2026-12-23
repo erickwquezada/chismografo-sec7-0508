@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5c9df">
+  <title>Mi Chismógrafo 90's</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sparkle sparkle-one">✦</div><div class="sparkle sparkle-two">♡</div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Inicio"> CHISMÓGRAFO Sec 7 2005-2008</a>
+    <div id="accountArea" class="account-area hidden">
+      <span id="helloUser"></span>
+      <button id="logoutBtn" class="btn btn-small btn-outline">Salir</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="authView" class="panel auth-panel">
+      <div class="sticker">AMIGOS<br>X 100PRE</div>
+      <p class="eyebrow">EDICIÓN ESPECIAL · 1993</p>
+      <h1>Mi <span>Chismógrafo</span></h1>
+      <p class="intro">Cuéntanos de ti, comparte tus gustos y descubre lo que respondieron tus amigos.</p>
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Iniciar sesión</button>
+        <button class="tab" data-tab="register">Crear cuenta</button>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <label>Correo electrónico<input id="loginEmail" type="email" autocomplete="email" required></label>
+        <label>Contraseña<input id="loginPassword" type="password" autocomplete="current-password" required minlength="6"></label>
+        <button class="btn btn-primary" type="submit">¡Entrar al chisme! ✿</button>
+      </form>
+      <form id="registerForm" class="auth-form hidden">
+        <label>¿Cómo te llamas o qué apodo usas?<input id="registerName" type="text" maxlength="30" required placeholder="Tu nombre o apodo"></label>
+        <label>Correo electrónico<input id="registerEmail" type="email" autocomplete="email" required></label>
+        <label>Crea una contraseña<input id="registerPassword" type="password" autocomplete="new-password" required minlength="6"></label>
+        <button class="btn btn-primary" type="submit">Crear mi chismógrafo ♡</button>
+      </form>
+      <p id="authMessage" class="message" role="status"></p>
+      <p class="tiny-note">Tu cuenta es personal. Cada quien puede editar únicamente sus propias respuestas.</p>
+    </section>
+
+    <section id="appView" class="hidden">
+      <div class="welcome panel">
+        <div>
+          <p class="eyebrow">BIENVENIDO/A </p>
+          <h1>¡Qué onda, <span id="welcomeName">amix</span>! <span class="wave">✿</span></h1>
+          <p>Contesta tu chismógrafo y date una vuelta por el de los demás.</p>
+        </div>
+        <div class="welcome-doodle">☺</div>
+      </div>
+
+      <nav class="main-tabs">
+        <button class="main-tab active" data-view="myAnswers">Mi chismógrafo</button>
+        <button class="main-tab" data-view="directory">Ver participantes</button>
+      </nav>
+
+      <section id="myAnswers" class="content-view panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">ESTE ESPACIO ES TUYO</p><h2>Las 20 preguntas</h2></div>
+          <span class="pill">✎ Solo tú puedes editar</span>
+        </div>
+        <p class="helper">Responde a tu ritmo. Puedes guardar cambios cuando quieras.</p>
+        <form id="answersForm">
+          <div id="questionsList" class="questions-grid"></div>
+          <div class="save-row">
+            <span id="saveMessage" class="message" role="status"></span>
+            <button class="btn btn-primary" type="submit">Guardar mis respuestas ♡</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="directory" class="content-view panel hidden">
+        <div class="section-heading">
+          <div><p class="eyebrow">EL CUADERNO DE TODOS</p><h2>La banda chismosa</h2></div>
+          <span class="pill">★ Todos pueden ver</span>
+        </div>
+        <p class="helper">Elige a alguien para leer sus respuestas. Nadie puede editar el chismógrafo de otra persona.</p>
+        <div id="peopleList" class="people-grid"></div>
+        <div id="profileView" class="profile-view hidden">
+          <button id="backToPeople" class="btn btn-small btn-outline">← Volver a participantes</button>
+          <div id="profileContent"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>Hecho para compartir risas, recuerdos y uno que otro chismecito ✿</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

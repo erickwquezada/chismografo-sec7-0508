@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // El directorio de nombres es visible para usuarios registrados.
+    // Cada persona solo puede crear o modificar su propio perfil.
+    match /profiles/{userId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+                    && request.auth.uid == userId
+                    && request.resource.data.keys().hasOnly(['displayName', 'createdAt'])
+                    && request.resource.data.displayName is string
+                    && request.resource.data.displayName.size() > 0
+                    && request.resource.data.displayName.size() <= 30;
+      allow update: if signedIn()
+                    && request.auth.uid == userId
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName'])
+                    && request.resource.data.displayName is string
+                    && request.resource.data.displayName.size() > 0
+                    && request.resource.data.displayName.size() <= 30;
+      allow delete: if false;
+    }
+
+    // Todos los usuarios registrados pueden leer respuestas.
+    // Solo el dueño del documento puede crearlo o actualizarlo.
+    match /answers/{userId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+                            && request.auth.uid == userId
+                            && request.resource.data.uid == request.auth.uid
+                            && request.resource.data.keys().hasOnly(['uid', 'responses', 'updatedAt'])
+                            && request.resource.data.responses is map;
+      allow delete: if signedIn() && request.auth.uid == userId;
+    }
+  }
+}
